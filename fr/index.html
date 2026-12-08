@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunrise Volcanoes — préparer un lever de soleil au sommet en Auvergne</title>
+<meta name="description" content="Choisissez un volcan d'Auvergne et une date : heure du lever de soleil au sommet et heure de départ du parking. Puy de Sancy, Puy Mary, Plomb du Cantal, Puy de Dôme et d'autres.">
+<style>
+  :root { --bg:#121314; --panel:#1c1e20; --line:#2c2f33; --text:#e8e6e1; --muted:#9a9a96; --sun:#f0a04b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:2rem; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:1.15rem; margin:40px 0 12px; }
+  p.lede { color:var(--muted); margin:0 0 28px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label { display:block; font-size:.82rem; color:var(--muted); margin-bottom:4px; }
+  select, input { width:100%; padding:10px; border-radius:7px; border:1px solid var(--line); background:#111; color:var(--text); font:inherit; }
+  .result { margin-top:18px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .stat { border-top:2px solid var(--line); padding-top:8px; }
+  .stat b { display:block; font-size:1.6rem; font-variant-numeric:tabular-nums; }
+  .stat.key { border-color:var(--sun); } .stat.key b { color:var(--sun); }
+  .stat span { font-size:.8rem; color:var(--muted); }
+  .note { font-size:.82rem; color:var(--muted); margin-top:14px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:500; font-size:.8rem; }
+  td.num { font-variant-numeric:tabular-nums; }
+  ul.check { padding-left:18px; } ul.check li { margin:4px 0; }
+  .sponsor { border:1px dashed var(--line); border-radius:10px; padding:16px; color:var(--muted); font-size:.9rem; }
+  form.news { display:flex; gap:8px; } form.news input { flex:1; }
+  button { padding:10px 16px; border-radius:7px; border:0; background:var(--sun); color:#1a1206; font:inherit; font-weight:600; cursor:pointer; }
+  footer { margin-top:56px; font-size:.8rem; color:var(--muted); }
+  a { color:var(--sun); }
+  @media (max-width:560px){ .grid,.result{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sunrise Volcanoes</h1>
+  <p class="note"><a href="../">English version</a></p>
+  <p class="lede">Choisissez un sommet d'Auvergne et une date. Vous obtenez l'heure du lever de soleil au sommet et l'heure à laquelle partir pour y être aux premières lueurs.</p>
+
+  <section class="card" aria-label="Planificateur">
+    <div class="grid">
+      <div><label for="summit">Sommet</label><select id="summit"></select></div>
+      <div><label for="date">Date</label><input id="date" type="date"></div>
+      <div><label for="ascent">Votre temps de montée (minutes)</label><input id="ascent" type="number" min="5" step="5"></div>
+      <div><label for="buffer">Marge au sommet (minutes)</label><input id="buffer" type="number" min="0" step="5" value="20"></div>
+    </div>
+    <div class="result">
+      <div class="stat key"><b id="leave">–</b><span>Départ du parking</span></div>
+      <div class="stat"><b id="sunrise">–</b><span>Lever du soleil au sommet</span></div>
+      <div class="stat"><b id="civil">–</b><span>Premières lueurs (aube civile)</span></div>
+    </div>
+    <p class="note" id="where"></p>
+    <p class="note">Les heures sont calculées pour la position et l'altitude du sommet (plus on est haut, plus le soleil apparaît tôt), en heure française. Les temps de montée sont indicatifs : mettez les vôtres. Vérifiez la météo et les règles de bivouac du parc avant une nuit dehors.</p>
+  </section>
+
+  <h2>Les sommets</h2>
+  <table>
+    <thead><tr><th>Sommet</th><th>Altitude</th><th>Départ habituel</th><th>Montée</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <h2>Check-list bivouac d'hiver</h2>
+  <ul class="check">
+    <li>Sac de couchage bien en dessous de la minimale prévue, et un matelas mousse sous le gonflable</li>
+    <li>Cartouche de gaz vérifiée ; gardez-la dans le duvet la nuit pour qu'elle s'allume à l'aube</li>
+    <li>Bottes isolées pour le camp : à l'arrêt sur la neige, les chaussures de trail seules sont froides</li>
+    <li>Frontale et piles de rechange, batterie externe gardée au chaud</li>
+    <li>Chaufferettes, tour de cou, bonnet, une couche sèche réservée à la nuit</li>
+    <li>Itinéraire, météo et vent au sommet vérifiés la veille</li>
+  </ul>
+  <!-- MONETISE: turn items into affiliate links once an affiliate program is approved. -->
+
+  <h2>Sponsor</h2>
+  <div class="sponsor">Votre gîte, bureau des guides ou magasin outdoor ici, vu par les randonneurs qui préparent un lever de soleil dans le Sancy et le Cantal.</div>
+
+  <h2>De nouveaux spots de lever de soleil, une fois par mois</h2>
+  <!-- MONETISE: point action at the newsletter provider's form endpoint (Buttondown, Beehiiv…). -->
+  <p class="note">Bientôt disponible.</p>
+  <!-- <form class="news" action="NEWSLETTER_FORM_URL" method="post">
+    <input type="email" name="email" placeholder="vous@exemple.fr" required aria-label="Email">
+    <button type="submit">S'abonner</button>
+  </form> -->
+
+  <footer>Sunrise Volcanoes · Heures calculées, non garanties : nuages et crêtes peuvent cacher le soleil.</footer>
+</main>
+
+<script>
+// lat, lon, height (m), usual start, ascent minutes (rough default, user-editable)
+const SUMMITS = [
+  { name:"Puy de Sancy", lat:45.5283, lon:2.8142, h:1885, start:"Le Mont-Dore (station)", ascent:120 },
+  { name:"Plomb du Cantal", lat:45.0597, lon:2.7597, h:1855, start:"Super Lioran", ascent:105 },
+  { name:"Puy Mary", lat:45.1086, lon:2.6803, h:1783, start:"Pas de Peyrol", ascent:30 },
+  { name:"Banne d'Ordanche", lat:45.6214, lon:2.7708, h:1512, start:"Murat-le-Quaire", ascent:60 },
+  { name:"Puy de Dôme", lat:45.7725, lon:2.9644, h:1465, start:"Col de Ceyssat", ascent:60 },
+  { name:"Puy de Pariou", lat:45.7964, lon:2.9706, h:1209, start:"Orcines", ascent:60 },
+];
+const $ = id => document.getElementById(id);
+const rad = d => d*Math.PI/180, deg = r => r*180/Math.PI;
+
+// NOAA solar position; returns UTC Date of the moment the sun's centre reaches `altitude` degrees in the morning.
+function morningEvent(date, lat, lon, altitude) {
+  const jd0 = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000 + 2440587.5;
+  let t = 6 - lon/15; // first guess, hours UTC
+  for (let i = 0; i < 4; i++) {
+    const T = (jd0 + t/24 - 2451545) / 36525;
+    const L0 = (280.46646 + T*(36000.76983 + 0.0003032*T)) % 360;
+    const M = 357.52911 + T*(35999.05029 - 0.0001537*T);
+    const e = 0.016708634 - T*(0.000042037 + 0.0000001267*T);
+    const C = Math.sin(rad(M))*(1.914602 - T*(0.004817 + 0.000014*T)) + Math.sin(rad(2*M))*(0.019993 - 0.000101*T) + Math.sin(rad(3*M))*0.000289;
+    const omega = 125.04 - 1934.136*T;
+    const lambda = L0 + C - 0.00569 - 0.00478*Math.sin(rad(omega));
+    const eps0 = 23 + (26 + (21.448 - T*(46.815 + T*(0.00059 - T*0.001813)))/60)/60;
+    const eps = eps0 + 0.00256*Math.cos(rad(omega));
+    const decl = deg(Math.asin(Math.sin(rad(eps))*Math.sin(rad(lambda))));
+    const y = Math.tan(rad(eps/2))**2;
+    const eqTime = 4*deg(y*Math.sin(2*rad(L0)) - 2*e*Math.sin(rad(M)) + 4*e*y*Math.sin(rad(M))*Math.cos(2*rad(L0)) - 0.5*y*y*Math.sin(4*rad(L0)) - 1.25*e*e*Math.sin(2*rad(M)));
+    const cosH = (Math.sin(rad(altitude)) - Math.sin(rad(lat))*Math.sin(rad(decl))) / (Math.cos(rad(lat))*Math.cos(rad(decl)));
+    if (cosH > 1 || cosH < -1) return null;
+    const H = deg(Math.acos(cosH));
+    t = (720 - 4*(lon + H) - eqTime) / 60;
+  }
+  return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) + t*3600000);
+}
+const fmt = d => d ? d.toLocaleTimeString("fr-FR", { hour:"2-digit", minute:"2-digit", timeZone:"Europe/Paris" }) : "–";
+
+function render() {
+  const s = SUMMITS[$("summit").value];
+  const [Y, Mo, D] = $("date").value.split("-").map(Number);
+  const day = new Date(Y, Mo-1, D);
+  const dip = 1.76 * Math.sqrt(s.h) / 60;           // horizon dip from height, degrees
+  const sunrise = morningEvent(day, s.lat, s.lon, -0.833 - dip);
+  const civil = morningEvent(day, s.lat, s.lon, -6 - dip);
+  const minutes = Number($("ascent").value || 0) + Number($("buffer").value || 0);
+  const leave = sunrise ? new Date(sunrise - minutes*60000) : null;
+  $("sunrise").textContent = fmt(sunrise);
+  $("civil").textContent = fmt(civil);
+  $("leave").textContent = fmt(leave);
+  $("where").textContent = `${s.name}, ${s.h.toLocaleString("fr")} m · départ de ${s.start}.`;
+}
+
+SUMMITS.forEach((s, i) => {
+  $("summit").add(new Option(`${s.name} (${s.h.toLocaleString("fr")} m)`, i));
+  $("list").insertAdjacentHTML("beforeend",
+    `<tr><td>${s.name}</td><td class="num">${s.h.toLocaleString("fr")} m</td><td>${s.start}</td><td class="num">~${s.ascent} min</td></tr>`);
+});
+const tomorrow = new Date(Date.now() + 86400000);
+$("date").value = tomorrow.toLocaleDateString("en-CA", { timeZone:"Europe/Paris" });
+$("ascent").value = SUMMITS[0].ascent;
+$("summit").addEventListener("change", () => { $("ascent").value = SUMMITS[$("summit").value].ascent; render(); });
+["date","ascent","buffer"].forEach(id => $(id).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
